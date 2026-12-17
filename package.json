@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0",
+  "name": "docker-sandbox-plugin",
+  "displayName": "Docker Container Sandbox Driver",
+  "version": "1.0.0",
+  "type": "commonjs",
+  "extensionKind": "plugins",
+  "category": "sandboxing",
+  "publisher": "ostrojs",
+  "publisherTier": "official_optional",
+  "removable": true,
+  "audience": "system_only",
+  "trustStatus": "verified_official",
+  "description": "Pluggable Docker container sandbox driver for Ostro Cowork SandboxManager (provides sandbox.driver.docker alongside Core local & worktree drivers).",
+  "main": "extension.js",
+  "migrations": "migrations/",
+  "permissions": [
+    "shell",
+    "db.plugin_table"
+  ],
+  "contributes": {
+    "tray": false,
+    "rightSection": false,
+    "commands": [
+      "docker-sandbox.status",
+      "docker-sandbox.getConfig",
+      "docker-sandbox.setConfig"
+    ]
+  },
+  "settingsSchema": {
+    "image": {
+      "type": "string",
+      "label": "Default Container Image",
+      "description": "OCI image used when provisioning isolated Docker task sandboxes.",
+      "default": "node:22-alpine",
+      "scope": "global"
+    },
+    "networkMode": {
+      "type": "enum",
+      "label": "Network Mode",
+      "description": "Default Docker network isolation mode for sandboxed containers.",
+      "default": "none",
+      "enum": [
+        "none",
+        "bridge"
+      ],
+      "options": [
+        "none",
+        "bridge"
+      ],
+      "scope": "global"
+    },
+    "memoryLimitMb": {
+      "type": "number",
+      "label": "Memory Limit (MB)",
+      "description": "Maximum memory allocated per sandbox container.",
+      "default": 2048,
+      "min": 256,
+      "max": 32768,
+      "scope": "global"
+    }
+  },
+  "author": "Amar Kumar Singh <amar@ostrojs.com> (https://github.com/OstroCowork)",
+  "license": "Apache-2.0",
+  "homepage": "https://github.com/OstroCowork/docker-sandbox-plugin#readme",
+  "bugs": {
+    "url": "https://github.com/OstroCowork/docker-sandbox-plugin/issues"
+  },
+  "repository": {
+    "type": "git",
+    "provider": "github",
+    "url": "https://github.com/OstroCowork/docker-sandbox-plugin.git",
+    "directory": "",
+    "branch": "main",
+    "browseUrl": "https://github.com/OstroCowork/docker-sandbox-plugin"
+  }
+}
